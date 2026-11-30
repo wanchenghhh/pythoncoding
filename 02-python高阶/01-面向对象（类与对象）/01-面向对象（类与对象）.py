@@ -16,7 +16,7 @@
   注意事项:
      类名的定义 遵循大驼峰命名法 
         首字母必须大写,每个单词首字母都大写
-     pyhton3.0版本之前 
+     python3.0版本之前 
          class 类名(父类名):
          介绍一个祖宗类: object
          以前 如果定义一个类 class Student(object):    
