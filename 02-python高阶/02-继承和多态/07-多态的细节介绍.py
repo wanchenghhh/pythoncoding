@@ -59,3 +59,5 @@ make_sound(dog)
 laba = LaBa()
 make_sound(laba)
 
+cat = Animal()
+cat.call()
