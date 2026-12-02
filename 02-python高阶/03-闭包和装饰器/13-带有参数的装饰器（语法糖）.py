@@ -42,7 +42,6 @@ def func(flag):
 def get_sum(a, b):
     return a + b
 
-
 # 减法函数
 @func('-')
 def get_sub(a, b):
