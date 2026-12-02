@@ -40,6 +40,8 @@ def counter():
 print(counter()) # 1
 print(counter()) # 2
 print(counter()) # 3
+
+
 # 修改了count值
 count = 100
 print(counter())# 101 

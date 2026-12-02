@@ -6,6 +6,7 @@ class Girl:
     pass
 girl = Girl()
 print(girl)# <__main__.Girl object at 0x000001E2956057F0>
+
 """
   如果我们定义了函数 没有调用 而是打印函数的名字 我们瞅一瞅是啥
 """
