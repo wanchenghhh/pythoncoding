@@ -48,5 +48,7 @@ def comment():
 # 传统方式
 c = check_login(check_code(comment))
 c()
+
+
 print("===================")
 comment()
