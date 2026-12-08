@@ -24,26 +24,18 @@
 # DDL 创建库的语法
 # 查看有那些数据库
 SHOW DATABASES;
-
 # 创建数据库
 CREATE DATABASE test1;
-
 # 查看数据库
 SHOW DATABASES;
-
 # 如果我们不知道数据库有没有存在 如果有就用之前的 如果没有就创建
 CREATE DATABASE IF NOT EXISTS test1;
-
 # 查看当前正在使用的数据库
 SELECT DATABASE();
-
 # 选择数据库  切换数据库
 USE test1;
-
 # 删除数据库
 DROP DATABASE test1;
-
-
 
 /*
  6 数据类型
@@ -146,23 +138,5 @@ select * from category;
 select cname,description from category;
 
 select * from category where id=2;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
