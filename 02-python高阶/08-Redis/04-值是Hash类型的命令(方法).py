@@ -22,6 +22,7 @@ r.hset("stu:1001", "city", "长春")
 # 取单个属性数据
 name = r.hget("stu:1001", "name")
 print(f'stu:1001对象的name属性 :{name}') # zhangsan
+
 # 取stu:1001 对象中所有数据
 stu_info = r.hgetall("stu:1001")  #返回字典
 print(f'stu:1001对象的所有数据 :{stu_info}') # {'name': 'zhangsan', 'age': '18', 'city': '长春'}
