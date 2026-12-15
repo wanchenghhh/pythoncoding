@@ -47,7 +47,7 @@ for i in range(3): # i 0 1 2
     # response 得到结果   当 i=0 时, 把结果赋值给 user_prompt_list[1] 要点
                        # 当 i=1 时, 把结果赋值给 user_prompt_list[2] 草稿
     if i < 2:
-        user_prompt_list[i+1] = response.choices[0].message.content  # 将上一步的输出 做为下一步的输入
+        user_prompt_list[i+1] = '\"\"\"'+response.choices[0].message.content+'\"\"\"'  # 将上一步的输出 做为下一步的输入
 
     print(f'第{i+1}步角色: {system_prompt_list[i]},\n提问: {user_prompt_list[i]}\n')
     print(f'第{i+1}步结果: {response.choices[0].message.content}\n\n')

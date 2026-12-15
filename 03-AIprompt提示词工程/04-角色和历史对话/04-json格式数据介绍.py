@@ -35,6 +35,7 @@ print(type(dict1))
 json_str = json.dumps(dict1, ensure_ascii=False)# ensure_ascii=False: 确保中文不被转义
 print(json_str)
 print(type(json_str))
+
 # 列表(字典) 转换 json数组
 list1=[
     {"name":"徐坤", "age": 20},
@@ -43,6 +44,7 @@ list1=[
 ]
 json_arr_str = json.dumps(list1, ensure_ascii=False)
 print(json_arr_str)
+print(type(json_arr_str))
 print("="*300)
 
 # 定义json字符串
