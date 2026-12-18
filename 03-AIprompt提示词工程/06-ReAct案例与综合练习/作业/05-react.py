@@ -19,15 +19,15 @@ def get_current_date():
 def get_loction():
     return '北京'
 import json
-def query_hotel(news):
-    dic = json.loads(news)
-    # dic=eval(news)
-
-    destination = dic['destination']
-    date = dic['date']
+def query_hotel(destination,date):
+    # dic = json.loads(news)
+    # destination = dic['destination']
+    # date = dic['date']
 
     hotel_info=f'{destination}在{date}日期的酒店情况bulabula'
     return hotel_info
+
+
 Tools={
     "get_current_date":get_current_date,
     "get_loction":get_loction,
@@ -74,7 +74,7 @@ def react(question):
                     - get_current_date
                       作用：获取当前日期
                       传入参数：无
-                      返回结果：日期，如12月1日
+                      返回结果：日期，如12月1日，是一个单独的参数
                  
                     - get_location
                       作用：获取用户所在地
@@ -82,7 +82,7 @@ def react(question):
                       返回结果：所在地，如北京
                     - query_hotel
                       作用：获取客房信息
-                      传入参数：目的地、日期，如destination:北京,date:12月1日
+                      传入参数：目的地、日期，如：("北京", "12月1日")。
                       返回结果：2026年11月1日，北京的某酒店客房还有2间
     
                    【正确示例】
