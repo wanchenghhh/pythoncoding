@@ -1,54 +1,99 @@
+/*
+ 联合查询
+   union: 联合查询，多个查询结果合并成一个结果集，自动去重
+   union all: 联合查询，多个查询结果合并成一个结果集，不去重
+ 注意: 1. 联合查询的多个查询条件，查询列数必须相同
+      2. 联合查询的多个查询条件，查询列类型必须兼容
+
+ 历史订单信息
+    三个月内订单表 orders
+    三个月到半年订单表 orders_6m
+    半年以上订单表 orders_1y
+
+   查询 一年内的订单信息
+       select * from orders
+       union
+       select * from orders_6m
+       union
+       select * from orders_1y;
+
+ */
+# 先选库
 use my_db;
+select name,price from products where category_id=1
+union
+select name,price from products where is_self='自营' ;
 
-# 插入一条数据
-INSERT INTO products
-VALUES (13, '百草味紫皮腰果',9,NULL,NULL,NULL);
-#  category 里面四条数据  除了 4 家居 没有被引用 其他都被 products里面关联了
-#  products 里面 13条数据  只有13号数据 没有被引用
+select name,price from products where category_id=1
+union all
+select name,price from products where is_self='自营' ;
 
 /*
-   多表联查
-   # 查询  商品信息以及它的分类信息
-   如果直接让两张表联查 可以查到数据 但是有很多脏数据！！！
-   为什么有脏数据？
-         13*4=52
-   直接的连接查询 会把两张表里面所有数据都查出来 并且进行交叉组合！！
-   我们一般把这种查询 成为 笛卡尔积！！
+  自关联查询 也叫自查询 self join
+  自己关联自己，即一个表和自己进行连接查询
 */
-select * from products;
-select * from products,category;
-# 这么做叫 无条件连接查询  是有很多脏数据 ！！！
-# 学习 连接查询！！来解决脏数据
+#  省市区  表名 areas
+select id,title,pid from areas where title='福建省';
+# 查看 山东省 下所有的城市！
+/*
+  areas 表
+     省份表
+     城市表
+     区域表
+  我们把这张表 当做 三张表看待
+  省份表  省份id  省份title  省份pid
+  城市表  城市id  城市title  城市pid
+ */
+select
+  sheng.title 省份名称,
+  city.title 城市名称
+from
+    areas sheng
+join
+    areas city on sheng.id=city.pid
+where
+    sheng.title='山东省';
+# 邯郸市 下所有的区县
+select
+  city.title 城市名称,
+  area.title 区县名称
+from
+    areas city
+join
+    areas area on city.id=area.pid
+where
+    city.title='邯郸市';
+
+# 山西省 下所有的城市  以及 所有 区县
+select
+  sheng.title 省份名称,
+  city.title 城市名称,
+  area.title 区县名称
+from
+    areas sheng
+join
+    areas city on sheng.id=city.pid
+join
+    areas area on city.id=area.pid
+where
+    sheng.title='山西省';
 
 /*
-  连接查询语法 其实就是要对笛卡尔积加条件
-
-  内连接查询  inner join
-    求两个表中 关联数据的
-   语法:
-     select 字段列表 from 表1 inner join 表2 on 两个表的关联条件
-     select 字段列表 from 表1,表2 where 两个表的关联条件
+ 自关联应用场景
+  员工表
+    id  员工id
+    name  员工名称
+    age   员工年龄
+    sex   员工性别
+    manager_id 员工上司id
  */
-# 查询商品表和分类表关联数据  结果是12行  有关联的数据
-#  隐式内连接  就是没有体现 关联式子  inner join
-select * from products,category where products.category_id=category.id;
-# 显式内连接 体现 关联式子  inner join ...on
-select * from products inner join category on products.category_id = category.id;
-# 内连接查询的是 关联数据！！！
 
-/*
-  我会要 某个表中所有数据 以及另一个表关联数据！！！
-  左外连接！！ 保证查询到左表的所有数据 以及 和 右表的关联数据
+ /*
+   查询出 商品表中 价格最高的商品信息
+   使用两条sql完成
+  */
+select max(price) from products;
+select * from products where price=6198;
+# 使用一条 --- 子查询  一条查询sql作为另一条sql语句的一部分
+select * from products where price=(select max(price) from products);
 
-  左外连接查询  left join
-    求两个表中 左表所有数据以及右表关联数据
-   语法:
-     select 字段列表 from 表1 left join 表2 on 两个表的关联条件
- */
-#  查询 所有的商品信息 以及关联的分类信息  13条数据 左边表全部都查询到了  右边表没有查询到的 用null填充
-select * from products left join category on products.category_id = category.id;
-# 使用别名来玩
-select p.*,c.* from products p left join category c on p.category_id = c.id;
-
-
-select p.*,c.* from products p right join category c on p.category_id = c.id;
